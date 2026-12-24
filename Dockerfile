@@ -15,7 +15,7 @@ RUN go mod download
 COPY . .
 RUN task build
 
-FROM alpine:3.25.0
+FROM alpine:3.25.1
 RUN apk update && apk add --no-cache ca-certificates
 WORKDIR /
 COPY --from=app_builder /app/dist/endoflife_exporter .
